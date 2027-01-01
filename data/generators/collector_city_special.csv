@@ -1,0 +1,8 @@
+text,weight,special
+Pays a fair price (makes purchases at stated value),3,
+Bargains keenly (will try to negotiate to 75% of stated value),2,
+Over-generous (pays 10% above stated value),1,
+"Cheats (gives fake coins as payment, etc.)",1,
+Domineering (will try to make the PCs agents through persuasion or magical domination),1,
+Thief (will have agents try to steal back monies paid),1,
+Greedy (will have agents try to find the item's source and visit it for more treasure — generate as an NPC party),1,roll_npc_party

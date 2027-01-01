@@ -1,0 +1,8 @@
+text,weight
+"Fingernail (weigh 0.1cn, 10% of normal value)",2
+"Wafer (weigh 0.2cn, 20% of normal value)",2
+"Regular (weigh 1cn, normal value)",11
+"Chunky (weigh 1.5cn, 1.5 times normal value)",2
+"Double regular (weigh 2cn, twice normal value)",1
+"Finger width (weigh 5cn, five times normal value)",1
+"Irregular (average weight of 1cn, hoard has expected value +/- 5%)",1

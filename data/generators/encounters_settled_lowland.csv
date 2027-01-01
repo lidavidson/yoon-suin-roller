@@ -1,0 +1,12 @@
+encounter,location,complication,weight
+Masan,Elephant graveyard,"Creatures are mad, cursed or diseased",1
+Bhoot,Ruined town or fortress,Area is infested with snakes or scorpions,2
+Baital,Marsh,Bush fire,3
+Thayé or figments,By a stream or river,Creatures are searching for something or someone,4
+"Minor rakhosh, pishacha, hohools or tamasic men",Abandoned village,Creatures are guarding something,5
+"Robbers, thugs, merchants, escaped slaves or pilgrims",Near a lake or pool,Third party involvement*,6
+Zamindar or nawab with hunting retinue,Flooded zone,Nearby buffalo herd,5
+Preta or kenku,Farmland,Peasant bystanders,4
+"Giant spider, hunting worm, gejigeji or solifuge",Aftermath of a battle or massacre,Flash flood,3
+Tiger spirit,Wooded area,Heavy rain,2
+Chu-srin,Near village,Locust swarm,1

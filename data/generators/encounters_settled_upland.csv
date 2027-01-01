@@ -1,0 +1,12 @@
+encounter,location,complication,weight
+Gyalpo,Moraine,Peasant bystanders,1
+Bhoot,Marsh,Hail or heavy rain,2
+Ro-langs or yak men,Ruined tower or holdfast,Animal spies of a crystal dragon are observing,3
+Thayé or figments,By a stream or river,"Creatures are mad, cursed or diseased",4
+"Minor rakhosh, pishacha, hohools or tamasic men",Near a waterfall,Creatures are searching for something or someone,5
+"Robbers, thugs, merchants, yak herders, escaped slaves or pilgrims",Aftermath of a landslide,Imminent landslide,6
+Feral 'useful insect',Near a lake or pool,Snow storm,5
+Preta or kenku,Abandoned village,Mist or fog,4
+"Giant spider, beetle, gejigeji or solifuge",Near village,Creatures are guarding something,3
+Mummified monk,Wooded area,Nearby yak herd,2
+Mountain witch,Farmland,Third party involvement*,1

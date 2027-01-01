@@ -1,0 +1,6 @@
+text,weight,price_mult
+Common,9,1
+Uncommon,4,1.5
+Rare,3,2
+Very rare,3,4
+Unusual,1,5

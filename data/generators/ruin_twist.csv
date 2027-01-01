@@ -1,0 +1,13 @@
+text,weight,special
+"Ancient buried or hidden artefact — a magical artefact, construct, or unnaturally powerful object is found in the area.",10,
+Haunting — a bhoot or baital or other supernatural entity is connected to the area.,10,
+"Habitation by hostile beings — pishacha, minor rakhosh, tulpa, or other evil spirits inhabit the area.",20,
+"Habitation by a magical being — a yali, sai, tiger demon, kinnara or other magical entity inhabits the area.",10,
+"Outsiders — the area is in some way connected to, frequented by, or known to Outsiders.",3,
+"Isolated hermit — a magician, fakir, wise-man, etc., who does not welcome intrusion.",12,
+"Habitation by exiles — human outlaws, runaways, heretics, degenerates, etc.",5,
+"Ordinary — if artificial, the ordinary use which suggests itself; if natural, simple special scenery.",10,
+"Trick — an illusion created by a gyalpo, dragon, magician, etc. to trap the unwary.",5,
+Guardians — the area is guarded by magical sentinels; the purpose may be forgotten or unknown.,5,
+Dungeon entrance — the entrance to an extensive underground network.,9,
+Roll twice,1,roll_twice

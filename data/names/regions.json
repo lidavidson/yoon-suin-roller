@@ -1,0 +1,330 @@
+{
+  "regions": [
+    {
+      "id": "slugmen",
+      "name": "Yellow City — Slug-Men & Trade Tongue",
+      "shortName": "Slug-Men / Trade",
+      "inspiration": "Constructed Appendix H Trade Tongue + Sanskritic/Pali & Burmese/Khmer courtly epithets",
+      "evidence": "Appendix H defines the 10-consonant, 5-vowel CVCV Trade Tongue with strict short/long vowel harmony. Slug-men form a toothless, pheromone-speaking Brahmin aristocracy ruling seventeen cartels.",
+      "structure": "3–4 syllable elongated Trade Tongue name + Cartel/House Epithet + Pheromone/Manner Descriptor. Places use 2–4 syllable Trade Tongue words (e.g., Pómélú).",
+      "tables": {
+        "roots": {
+          "label": "Trade Tongue Roots (valid CVCV)",
+          "file": "data/names/slugmen_roots.csv"
+        },
+        "epithets": {
+          "label": "Cartel / House Epithet",
+          "file": "data/names/slugmen_epithets.csv"
+        },
+        "manners": {
+          "label": "Pheromone / Manner Descriptor",
+          "file": "data/names/slugmen_manners.csv"
+        },
+        "placePrefixes": {
+          "label": "Trade Tongue Place Prefix",
+          "file": "data/names/slugmen_placePrefixes.csv"
+        },
+        "placeSuffixes": {
+          "label": "Trade Tongue Place Suffix",
+          "file": "data/names/slugmen_placeSuffixes.csv"
+        }
+      }
+    },
+    {
+      "id": "haludi",
+      "name": "Yellow City — Haludi (Humans)",
+      "shortName": "Haludi",
+      "inspiration": "Bengali, Assamese & Indo-Burmese coastal entrepôts",
+      "evidence": "'Haludi' derives from Bengali/Assamese/Hindi 'halud/haldi' (turmeric/yellow). Human castes span soldiers, merchants, sailors, courtesans, and the lowest 'ulufo' cockroach-herders.",
+      "structure": "Middle/upper castes use Given Name + Hereditary Caste/Guild Surname (plus a private 'dak nam' nickname). Ulufo often use only a single nickname.",
+      "tables": {
+        "maleGiven": {
+          "label": "Male Given Name",
+          "file": "data/names/haludi_maleGiven.csv"
+        },
+        "femaleGiven": {
+          "label": "Female Given Name",
+          "file": "data/names/haludi_femaleGiven.csv"
+        },
+        "family": {
+          "label": "Family / Caste / Lineage",
+          "file": "data/names/haludi_family.csv"
+        },
+        "placePrefixes": {
+          "label": "Quarter / Street Modifier",
+          "file": "data/names/haludi_placePrefixes.csv"
+        },
+        "placeSuffixes": {
+          "label": "Quarter / Street Suffix",
+          "file": "data/names/haludi_placeSuffixes.csv"
+        }
+      }
+    },
+    {
+      "id": "hayai",
+      "name": "Topaz Isles — Hayai (Sea Nomads)",
+      "shortName": "Hayai / Isles",
+      "inspiration": "Sama-Bajau, Moken (Mergui Archipelago), Orang Laut & Malay maritime toponymy",
+      "evidence": "Appendix H names Hayai as the language of the sea nomads sailing the Gulf of Morays and Topaz Isles, trading and smuggling alongside crab-men and ancient ruins.",
+      "structure": "Personal Name + Sea-Band / Clan of Origin (e.g., 'Bunga of Orang Selat'). Maritime places use Malay geographic prefixes before a descriptor.",
+      "tables": {
+        "maleGiven": {
+          "label": "Male Given Name",
+          "file": "data/names/hayai_maleGiven.csv"
+        },
+        "femaleGiven": {
+          "label": "Female Given Name",
+          "file": "data/names/hayai_femaleGiven.csv"
+        },
+        "family": {
+          "label": "Sea-Band / Clan",
+          "file": "data/names/hayai_family.csv"
+        },
+        "placePrefixes": {
+          "label": "Maritime Prefix",
+          "file": "data/names/hayai_placePrefixes.csv"
+        },
+        "placeSuffixes": {
+          "label": "Coastal Descriptor",
+          "file": "data/names/hayai_placeSuffixes.csv"
+        }
+      }
+    },
+    {
+      "id": "lahag",
+      "name": "Làhàg — The Haunted Jungle",
+      "shortName": "Làhàg",
+      "inspiration": "Mon-Khmer (Khmer, Mon) & NE Indian / Indo-Burmese forest cultures + Trade Tongue spirit-names",
+      "evidence": "Canonical ghosts Yapefulu the Skinner and Bapele (Whose Belly is Empty) use Trade Tongue forms, while the ancient mossy cliff-faces and sinkholes evoke forgotten Mon-Khmer jungle ruins.",
+      "structure": "Explorers & guides use compact Khmer/Mon names. Ghosts combine a 3–4 syllable Trade Tongue name + grim epithet. Ruins pair a Mon-Khmer geographic prefix with a descriptor.",
+      "tables": {
+        "guideGiven": {
+          "label": "Explorer / Jungle Guide Name",
+          "file": "data/names/lahag_guideGiven.csv"
+        },
+        "spiritEpithet": {
+          "label": "Haunted Spirit Epithet (+ Trade Tongue)",
+          "file": "data/names/lahag_spiritEpithet.csv"
+        },
+        "placePrefixes": {
+          "label": "Jungle Landmark Prefix",
+          "file": "data/names/lahag_placePrefixes.csv"
+        },
+        "placeSuffixes": {
+          "label": "Jungle Descriptor",
+          "file": "data/names/lahag_placeSuffixes.csv"
+        }
+      }
+    },
+    {
+      "id": "lamarakh",
+      "name": "Lamarakh — The Flooded River-Forest",
+      "shortName": "Lamarakh",
+      "inspiration": "Burmese (Bamar), Shan, Karen & Mon river traditions + Tonlé Sap floating villages",
+      "evidence": "Appendix Q populates the region with Burmese folklore (Belu, Chinthe, Karaweik, Thayé). Outsiders cannot pronounce full Lamarakhi names and shorten them to single syllables ('U', 'è').",
+      "structure": "NO hereditary surnames. Optional Age/Status Honorific + 2 or 3 monosyllabic elements. Women often bear 3 elements or repeated syllables (e.g., San San Htay).",
+      "tables": {
+        "honorifics": {
+          "label": "Honorific / Age Prefix",
+          "file": "data/names/lamarakh_honorifics.csv"
+        },
+        "elem1": {
+          "label": "Name Element 1",
+          "file": "data/names/lamarakh_elem1.csv"
+        },
+        "elem2": {
+          "label": "Name Element 2",
+          "file": "data/names/lamarakh_elem2.csv"
+        },
+        "elem3": {
+          "label": "Optional Element 3",
+          "file": "data/names/lamarakh_elem3.csv"
+        },
+        "placePrefixes": {
+          "label": "Boat Tribe / Village Descriptor",
+          "file": "data/names/lamarakh_placePrefixes.csv"
+        },
+        "placeSuffixes": {
+          "label": "River / Raft Suffix",
+          "file": "data/names/lamarakh_placeSuffixes.csv"
+        }
+      }
+    },
+    {
+      "id": "hundred",
+      "name": "Hundred Kingdoms — Sauvi",
+      "shortName": "Hundred Kingdoms",
+      "inspiration": "Classical & Mughal-era North India (Hindi/Urdu, Rajasthani, Marathi, Sanskrit) + SE Asian borderland accents",
+      "evidence": "Uses Hindu-Bengali folklore (Masan, Bhoot, Baital, Rakhosh, Pishacha, Preta, Asura, Yali) and Indo-Islamic titles (zamindar, nawab, fakir, tulwar). 'Runggara Ban' blends Indic roots with Thai/Lao '-ban' (village).",
+      "structure": "Given Name + Lineage/Caste/Title Name. City-states combine a Classical/Prakrit Root with a settlement suffix (-pur, -garh, -nagar, -abad, -ban).",
+      "tables": {
+        "maleGiven": {
+          "label": "Male Given Name",
+          "file": "data/names/hundred_maleGiven.csv"
+        },
+        "femaleGiven": {
+          "label": "Female Given Name",
+          "file": "data/names/hundred_femaleGiven.csv"
+        },
+        "family": {
+          "label": "Lineage / Caste / Title",
+          "file": "data/names/hundred_family.csv"
+        },
+        "placePrefixes": {
+          "label": "Kingdom / Town Root",
+          "file": "data/names/hundred_placePrefixes.csv"
+        },
+        "placeSuffixes": {
+          "label": "Settlement Suffix",
+          "file": "data/names/hundred_placeSuffixes.csv"
+        }
+      }
+    },
+    {
+      "id": "drukyul",
+      "name": "Druk Yul — Upper & Lower",
+      "shortName": "Druk Yul",
+      "inspiration": "Bhutanese (Dzongkha) & Tibetan (with Sikkimese/Ladakhi frontier accents)",
+      "evidence": "'Druk Yul' is literally Bhutan's endonym ('Land of the Thunder Dragon'). Appendix Q features Tibetan spirits & creatures: Gyalpo, Ro-langs, Chu-srin, Tulpas.",
+      "structure": "NO hereditary clan surnames. Two auspicious religious/virtuous names bestowed by a lama (many gender-neutral). Add respect/kinship titles (Dasho, Ashi, Aum, Apa) and polite '-la'.",
+      "tables": {
+        "elem1": {
+          "label": "First Auspicious Name",
+          "file": "data/names/drukyul_elem1.csv"
+        },
+        "elem2": {
+          "label": "Second Auspicious Name",
+          "file": "data/names/drukyul_elem2.csv"
+        },
+        "titles": {
+          "label": "Honorific / Exile Nickname",
+          "file": "data/names/drukyul_titles.csv"
+        },
+        "placePrefixes": {
+          "label": "Highland Place Root",
+          "file": "data/names/drukyul_placePrefixes.csv"
+        },
+        "placeSuffixes": {
+          "label": "Dzongkha / Tibetan Suffix",
+          "file": "data/names/drukyul_placeSuffixes.csv"
+        }
+      }
+    },
+    {
+      "id": "parbati",
+      "name": "Mountains of the Moon — Parbati",
+      "shortName": "Parbati / Oligarchies",
+      "inspiration": "Nepali, Newar & Pahari fused with Sinospheric highland (Vietnamese & Yunnan borderlands)",
+      "evidence": "'Parbati' is Nepali/Pahari for 'mountaineer'. Canonical names mix Himalayan Indic (Gamagadhi ≈ Gamgadhi) with Vietnamese/Chinese roots (Silaish Vo, Bui family, Suyong bui, Liangyu Hui).",
+      "structure": "Given Name (Himalayan or Highland) + Oligarch / Merchant Family Name. Valley city-states pair a Valley Root with a Nepali/Newar or highland suffix.",
+      "tables": {
+        "himalayanGiven": {
+          "label": "Himalayan Given Name",
+          "file": "data/names/parbati_himalayanGiven.csv"
+        },
+        "highlandGiven": {
+          "label": "Highland / Sinospheric Given",
+          "file": "data/names/parbati_highlandGiven.csv"
+        },
+        "family": {
+          "label": "Oligarch / Merchant Family",
+          "file": "data/names/parbati_family.csv"
+        },
+        "placePrefixes": {
+          "label": "Valley City-State Root",
+          "file": "data/names/parbati_placePrefixes.csv"
+        },
+        "placeSuffixes": {
+          "label": "Valley / Temple Suffix",
+          "file": "data/names/parbati_placeSuffixes.csv"
+        }
+      }
+    },
+    {
+      "id": "dwarves",
+      "name": "Dwarves — Ancient Citadels",
+      "shortName": "Dwarves",
+      "inspiration": "Multi-period Classical Chinese & Old Tibetan / Himalayan layered naming",
+      "evidence": "The haunted citadel of Sangmenzhang (Mandarin Sāngménzhāng) explicitly had Old, Middle, and Modern Dwarfish phases—echoed by remaining elder jewelers and swordmasters.",
+      "structure": "Elder/Clan Prefix + Stone/Metal Given Name, optionally 'of [Citadel]' where citadels join Prefix + Core + Suffix (e.g., Sang-men-zhang).",
+      "tables": {
+        "clanPrefix": {
+          "label": "Clan / Elder Prefix",
+          "file": "data/names/dwarves_clanPrefix.csv"
+        },
+        "secondName": {
+          "label": "Stone / Metal Second Name",
+          "file": "data/names/dwarves_secondName.csv"
+        },
+        "placePrefixes": {
+          "label": "Citadel Prefix",
+          "file": "data/names/dwarves_placePrefixes.csv"
+        },
+        "placeCores": {
+          "label": "Citadel Core",
+          "file": "data/names/dwarves_placeCores.csv"
+        },
+        "placeSuffixes": {
+          "label": "Citadel Suffix",
+          "file": "data/names/dwarves_placeSuffixes.csv"
+        }
+      }
+    },
+    {
+      "id": "sughd",
+      "name": "Sughd, Syr Darya & Ogre Magi",
+      "shortName": "Sughd / Syr Darya",
+      "inspiration": "South Asian Persianate (Kashmiri, Pashto, Urdu) & Tajik / Sogdian Silk Road heritage",
+      "evidence": "Named directly after Sogdiana & the Syr Darya river. Ogre mage elder Wahid Qasemi bears an Arabic/Persianate name, while Syr Darya mixes Old Sughdian with 'Rajah', 'The Shikk', and 'nasnas'.",
+      "structure": "Given Name + Family / Patronymic / Nisba (origin or lineage, e.g., Wahid Qasemi). Plantations and towns combine a Persianate/Sogdian Modifier with a suffix (-kand, -abad, -bagh, -minar).",
+      "tables": {
+        "maleGiven": {
+          "label": "Male Given Name",
+          "file": "data/names/sughd_maleGiven.csv"
+        },
+        "femaleGiven": {
+          "label": "Female Given Name",
+          "file": "data/names/sughd_femaleGiven.csv"
+        },
+        "family": {
+          "label": "Family / Lineage / Nisba",
+          "file": "data/names/sughd_family.csv"
+        },
+        "placePrefixes": {
+          "label": "Plantation / Oasis Modifier",
+          "file": "data/names/sughd_placePrefixes.csv"
+        },
+        "placeSuffixes": {
+          "label": "Persianate / Sogdian Suffix",
+          "file": "data/names/sughd_placeSuffixes.csv"
+        }
+      }
+    },
+    {
+      "id": "nonhuman",
+      "name": "Non-Human Peoples — Exonyms",
+      "shortName": "Non-Human",
+      "inspiration": "Descriptive South/SE Asian outsider epithets & canonical biology/labor clues",
+      "evidence": "Crab-men speak in clicks (enslaved ones are paint-marked, not named); Grasshopper-men use posture + sound; Yak-men manipulate wind & snow; Nasnas are half-bodied immortals in Syr Darya.",
+      "structure": "Roll on the appropriate exonym table for how Yellow City, Lamarakh, Druk Yul, or Sughd locals refer to these beings.",
+      "tables": {
+        "crabMen": {
+          "label": "Crab-Men Marks / Free Clan Epithets",
+          "file": "data/names/nonhuman_crabMen.csv"
+        },
+        "grasshopperMen": {
+          "label": "Grasshopper-Men Band Exonyms",
+          "file": "data/names/nonhuman_grasshopperMen.csv"
+        },
+        "yakMen": {
+          "label": "Yak-Men High-Peak Epithets",
+          "file": "data/names/nonhuman_yakMen.csv"
+        },
+        "nasnas": {
+          "label": "Nasnas Half-Titles (Old Sughdian)",
+          "file": "data/names/nonhuman_nasnas.csv"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+text,weight,price_mult
+"Injected (coated on blades, darts, etc.)",8,1
+Ingested (secreted in food or drink),5,0.5
+Inhaled (thrown as a powder or made into a vapour),4,0.5
+Contact (skin contact),3,2

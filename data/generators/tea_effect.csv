@@ -1,0 +1,11 @@
+text,weight,price_mult,subtable,notes
+Vomiting,2,1,,Nauseating (aficionados consider this part of the appeal). Save vs. poison or be incapacitated by vomiting for 1d3 hours.
+Aphrodisiac,2,2,,"Stimulates the libido; drinker is open to offers of sex for 1d3 hours (save vs. poison permitted, though not required)."
+Hallucinogen,2,2,opium_hallucinogen,Uses the Hallucinogen table from Appendix B (Opium).
+Relaxant,2,2,,"Relaxes the drinker, shifting an NPC one step friendlier on the reaction table. Anyone concealing a secret has a 25% chance of blurting it out."
+Stimulant,2,3,,"Stimulates the senses, adding +1 to surprise rolls for a day."
+Anti-toxin,2,4,,Strengthens the body against disease or poison; failed saving throws vs. poison may be re-rolled for 1d6 days.
+Truthfulness,2,2,,Causes incautious honesty; drinker answers questions honestly for 1d3 hours on a failed save vs. poison.
+Healing,2,3,,"Induces a deep, cleansing sleep; if uninterrupted for a day and a night, recover +1 additional HP on waking."
+Oxidisation,2,4,,"Oxygenates the blood, permitting the drinker to breathe underwater for 1d3 hours."
+Revitalisation,2,4,,"Cures debilitating illnesses, such as the effects of poisons, stinking cloud spells, and so forth."

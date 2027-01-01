@@ -1,0 +1,11 @@
+sym,pron,weight
+p,p (voiceless bilabial stop),1
+b,b (voiced bilabial stop),1
+k,k (voiceless velar stop),1
+g,g (voiced velar stop),1
+f,"light bilabial f (lips only, no teeth)",1
+y,y (palatal approximant),1
+x,guttural kh / French r / Spanish j,1
+w,w (labial-velar approximant),1
+l,l (lateral approximant),1
+h,h (glottal fricative),1

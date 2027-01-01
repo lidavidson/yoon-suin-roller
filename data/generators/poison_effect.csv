@@ -1,0 +1,9 @@
+text,category,weight,price_mult,subtable,notes
+Paralysis 2d6 hours / Half movement rate and always last for initiative 1d6 hours,Paralysis,3,1,,"Paralysis: The character is completely immobile and loses all control over muscles, though remains flexible and can be moved."
+Debilitation 1d3 days / Debilitation 1d3 hours,Debilitation,3,0.5,,"Debilitation: Critically weakened by excruciating pain, lethargy, or severe illness. All ability scores halved (adjust AC, to-hit, etc.), half movement rate, always acts last in combat, and cannot heal lost HP while debilitated."
+Slow sickness / Debilitation 1d3 days,Slow sickness,4,1,,"Slow Sickness: Loses 1 CON per day for 2d6 days (dies if CON drops to 2). If alive when duration expires, regains 1 CON/day. All effects of Debilitation apply during the sickness."
+Quick sickness / Debilitation 1d3 hours,Quick sickness,3,1.5,,Quick Sickness: Loses 1 CON per hour for 2d6 hours (dies if CON drops to 2). All effects of Debilitation apply during the sickness.
+Death / 10 hp,Death,2,2,,"Death: Cataclysmic seizures or brain haemorrhage; victim dies within 1d6 minutes of onset. On a successful save, loses 10 HP over 1d6 minutes and survives if HP remain."
+Death / 20 hp,Death,2,2,,"Death: Cataclysmic seizures or brain haemorrhage; victim dies within 1d6 minutes of onset. On a successful save, loses 20 HP over 1d6 minutes and survives if HP remain."
+Esoteric / No effect,Esoteric,2,1.5,poison_esoteric,"Esoteric: An unusual, though not necessarily harmful, effect."
+Insanity / No effect,Insanity,1,1.5,poison_insanity,Insanity: Permanently alters brain chemistry.

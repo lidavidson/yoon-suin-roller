@@ -1,0 +1,9 @@
+text,weight,cost_sp,subtable
+"Consciousness leaves body to commune with a demigod: ask 3 questions (50% truth, 40% lie, 10% refusal), then enters a fugue state for the rest of 2d6 hours.",10,8,
+Consciousness leaves body to travel the spirit world and spy elsewhere (as clairvoyance) for 2d6 hours.,10,8,
+Powerful hallucinations for 2d6 hours (DM may impose penalties on attacks and saves).,70,8,opium_hallucination_sub
+"Consciousness leaves body and meets an evil spirit, which binds the smoker with a geas spell to complete a task.",3,8,
+Enters a fugue state for 2d6 days.,3,8,
+Permanent hallucinations (only curable by a wish spell).,2,8,opium_hallucination_sub
+Loses all memories.,1,8,
+Sanity is blasted; acts permanently as if under a confusion spell (only curable by a wish spell).,1,8,

@@ -1,0 +1,31 @@
+text,price_gp,price_display,weight
+Lapis lazuli,5,5gp,1
+Onyx,15,15gp,1
+Jade,50,50gp,1
+Silver (ore / refined),5,5gp ore / 1000sp refined,1
+Gold (ore / refined),50,50gp ore / 1000gp refined,1
+Copper (ore / refined),3.7,37sp ore / 1000cp refined,1
+Tin (ore / refined),1.3,13sp ore / 13gp refined,1
+Aquamarine,40,40gp,1
+Iron (ore / refined),0.5,5sp ore / 5gp refined,1
+Amethyst,50,50gp,1
+Sapphire,500,500gp,1
+Tiger's Eye,6,6gp,1
+Peridot,200,200gp,1
+Agate,5,5gp,1
+Garnet,225,225gp,1
+Tourmaline,48,48gp,1
+Turquoise,6,6gp,1
+Opal,500,500gp,1
+Jet,50,50gp,1
+Moonstone,18,18gp,1
+Emerald,2500,2500gp,1
+Diamond,2500,2500gp,1
+Ruby,2500,2500gp,1
+Topaz,250,250gp,1
+Malachite,6,6gp,1
+Obsidian,4,4gp,1
+Bloodstone,13,13gp,1
+Hematite,6,6gp,1
+Quartz,13,13gp,1
+Jasper,14,14gp,1

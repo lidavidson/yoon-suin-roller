@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yoon-Suin Toolkit — Names, Places &amp; Generators</title>
+  <meta name="description" content="Interactive TTRPG generator suite for Yoon-Suin backed by editable CSV tables with weighted random rolling." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b87314'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23fffdf8'%3EYS%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand">
+        <h1>Yoon-Suin Toolkit</h1>
+        <p class="subtitle">Editable CSV-backed rollers for names, places, poisons, opium, tea, trade, encounters, ruins, deities &amp; POIs.</p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn btn-sm" type="button" title="Toggle parchment / twilight theme">Twilight Mode</button>
+      </div>
+    </header>
+
+    <div id="loadErrorBanner" class="error-banner" hidden></div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="names">Names &amp; Places</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="generators">Generators</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tables">Browse Tables</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tradetongue">Trade Tongue Lab</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="docs">Guide &amp; CSV Format</button>
+    </nav>
+
+    <!-- TAB 1: NAMES & PLACES -->
+    <section id="tab-names" class="tab-panel active" role="tabpanel">
+      <div class="roller-layout">
+        <aside class="card">
+          <h2>Generate Names</h2>
+
+          <div class="field">
+            <label for="regionSelect">Region / People</label>
+            <select id="regionSelect"></select>
+          </div>
+
+          <div class="field">
+            <label>Output Type</label>
+            <div class="segmented" id="modeSelect">
+              <button type="button" data-mode="person" class="active">Person</button>
+              <button type="button" data-mode="place">Place</button>
+              <button type="button" data-mode="both">Both</button>
+            </div>
+          </div>
+
+          <div class="field" id="subOptionWrap">
+            <label for="subOptionSelect">Variant</label>
+            <select id="subOptionSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="batchCount">Batch Size (1–10)</label>
+            <input id="batchCount" type="number" min="1" max="10" value="3" />
+          </div>
+
+          <div class="field">
+            <label class="checkbox-row">
+              <input id="showGlosses" type="checkbox" checked />
+              Show English glosses &amp; components
+            </label>
+          </div>
+
+          <div class="roll-actions">
+            <button id="rollBtn" class="btn btn-primary" type="button">Roll</button>
+            <button id="copyAllBtn" class="btn" type="button" title="Copy current batch">Copy</button>
+          </div>
+
+          <div id="regionMeta" class="meta-box"></div>
+        </aside>
+
+        <main>
+          <div class="card">
+            <div class="results-header">
+              <h2 id="resultsTitle">Generated Results</h2>
+              <span class="hint-text">Click ☆ to pin favorites</span>
+            </div>
+            <div id="resultList" class="result-list"></div>
+          </div>
+
+          <div class="card" style="margin-top: 1.25rem;">
+            <div class="results-header" style="margin-bottom: 0.6rem;">
+              <h2 style="font-size: 1.2rem;">Pinned Favorites</h2>
+              <button id="clearSavedBtn" class="btn btn-sm btn-ghost" type="button">Clear</button>
+            </div>
+            <div id="savedList" class="mini-list"></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- TAB 2: GENERATORS -->
+    <section id="tab-generators" class="tab-panel" role="tabpanel">
+      <div class="roller-layout">
+        <aside class="card">
+          <h2>World &amp; Item Generators</h2>
+
+          <div class="field">
+            <label for="genSelect">Generator</label>
+            <select id="genSelect">
+              <optgroup label="World &amp; Exploration">
+                <option value="poi">Points of Interest</option>
+                <option value="ruin">Random Ruin / Lair / Dungeon (App. I)</option>
+                <option value="encounters">Random Encounters (App. Q)</option>
+              </optgroup>
+              <optgroup label="People &amp; Factions">
+                <option value="deity">Deities (App. L)</option>
+                <option value="npc_party">NPC Party (App. P)</option>
+                <option value="hireling">Hirelings (App. M)</option>
+                <option value="collector">Collectors of Rarities (App. O)</option>
+              </optgroup>
+              <optgroup label="Substances, Trade &amp; Treasure">
+                <option value="poison">Poisons (App. A)</option>
+                <option value="opium">Opium (App. B)</option>
+                <option value="tea">Specialist Tea (App. C)</option>
+                <option value="trade">Trade / Random Cargo (App. D)</option>
+                <option value="treasure">Treasure — Coin Hoard Flavour (App. S)</option>
+              </optgroup>
+              <optgroup label="Divination">
+                <option value="fortune">Fortune Telling (App. F)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div id="genOptionsContainer"></div>
+
+          <div class="field">
+            <label for="genBatchCount">Batch Size (1–10)</label>
+            <input id="genBatchCount" type="number" min="1" max="10" value="1" />
+          </div>
+
+          <div class="roll-actions">
+            <button id="genRollBtn" class="btn btn-primary" type="button">Roll</button>
+            <button id="genCopyAllBtn" class="btn" type="button" title="Copy current batch">Copy</button>
+          </div>
+
+          <div id="genMeta" class="meta-box"></div>
+        </aside>
+
+        <main>
+          <div class="card">
+            <div class="results-header">
+              <h2 id="genResultsTitle">Generated Results</h2>
+              <span class="hint-text">Click ☆ to pin favorites</span>
+            </div>
+            <div id="genResultList" class="result-list"></div>
+          </div>
+
+          <div class="card" style="margin-top: 1.25rem;">
+            <div class="results-header" style="margin-bottom: 0.6rem;">
+              <h2 style="font-size: 1.2rem;">Pinned Favorites</h2>
+              <button id="clearSavedBtn2" class="btn btn-sm btn-ghost" type="button">Clear</button>
+            </div>
+            <div id="savedList2" class="mini-list"></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- TAB 3: BROWSE TABLES -->
+    <section id="tab-tables" class="tab-panel" role="tabpanel">
+      <div class="tables-toolbar">
+        <label for="tableGroupSelect" style="font-weight: 600; font-size: 0.9rem;">Source Group:</label>
+        <select id="tableGroupSelect"></select>
+        <button id="rollGroupTablesBtn" class="btn btn-secondary btn-sm" type="button">Highlight Random Weighted Roll</button>
+      </div>
+      <div id="tableGrid" class="table-grid"></div>
+    </section>
+
+    <!-- TAB 4: TRADE TONGUE LAB -->
+    <section id="tab-tradetongue" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2>Appendix H — Yellow City Trade Tongue Generator</h2>
+        <p style="font-size: 0.9rem; color: var(--ink-muted); margin-top: 0;">
+          Every generated word obeys canonical Appendix H rules: <strong>10 consonants</strong> (<code>p, b, k, g, f, y, x, w, l, h</code>),
+          <strong>5 vowels</strong> (<code>a, e, i, o, u</code>), strict <strong>CV-CV</strong> syllable structure (no consonant clusters),
+          and strict <strong>short vs. elongated vowel harmony</strong>.
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin: 1rem 0 1.25rem;">
+          <div class="field" style="margin: 0; min-width: 140px;">
+            <label for="ttSyllables">Syllables</label>
+            <select id="ttSyllables">
+              <option value="2">2 syllables (CVCV)</option>
+              <option value="3" selected>3 syllables (CVCVCV)</option>
+              <option value="4">4 syllables (CVCVCVCV)</option>
+              <option value="5">5 syllables (CVCVCVCVCV)</option>
+            </select>
+          </div>
+          <div class="field" style="margin: 0; min-width: 170px;">
+            <label for="ttHarmony">Vowel Harmony</label>
+            <select id="ttHarmony">
+              <option value="auto" selected>Random (Short 2/3, Long 1/3)</option>
+              <option value="short">Short only (common/human)</option>
+              <option value="long">Elongated only (slug-man/formal)</option>
+            </select>
+          </div>
+          <div class="field" style="margin: 0; min-width: 150px;">
+            <label for="ttSpelling">Long Vowel Style</label>
+            <select id="ttSpelling">
+              <option value="accent" selected>Accented (á, é, í, ó, ú)</option>
+              <option value="double">Doubled (aa, ee, ii, oo, uu)</option>
+            </select>
+          </div>
+          <button id="ttRollBtn" class="btn btn-primary" type="button">Generate Word</button>
+          <button id="ttCopyBtn" class="btn" type="button">Copy</button>
+        </div>
+
+        <div class="result-card">
+          <div id="ttHarmonyBadge" class="harmony-badge">Short Vowel Harmony</div>
+          <div id="ttWord" class="generated-word">Bapele</div>
+          <div id="ttSyllableBreakdown" class="breakdown"></div>
+        </div>
+
+        <div class="phonology-grid">
+          <div class="d20-table-card">
+            <header><h3>Consonants (<code>data/names/trade_tongue_consonants.csv</code>)</h3></header>
+            <table class="d20" id="ttConsonantTable"></table>
+          </div>
+          <div class="d20-table-card">
+            <header><h3>Vowels (<code>data/names/trade_tongue_vowels.csv</code>)</h3></header>
+            <table class="d20" id="ttVowelTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: GUIDE & CSV FORMAT -->
+    <section id="tab-docs" class="tab-panel" role="tabpanel">
+      <div class="card" style="margin-bottom: 1.25rem;">
+        <h2>Editing Tables &amp; Weights (CSV Format)</h2>
+        <ul style="font-size: 0.9rem; color: var(--ink-muted); padding-left: 1.2rem; margin: 0.5rem 0 0;">
+          <li><strong>No fixed d20 limits:</strong> Every roller loads directly from CSV files under <code>data/names/</code> and <code>data/generators/</code>. Add, edit, or delete any row and the roller automatically adjusts to the new list length.</li>
+          <li><strong>Preserving &amp; editing weights:</strong> Every CSV includes a <code>weight</code> column. Leave it blank or set to <code>1</code> for equal odds. Use higher numbers (e.g., <code>6</code> or <code>10</code>) to make an entry proportionally more likely, or set to <code>0</code> to temporarily disable a row without deleting it.</li>
+          <li><strong>2d6 encounter curves:</strong> Appendix Q encounter CSVs preserve the exact 2d6 bell curve using weights <code>1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1</code>. You can add rows with only an <code>encounter</code>, <code>location</code>, or <code>complication</code> filled in—blank cells are skipped for that column.</li>
+          <li><strong>GitHub Pages &amp; local testing:</strong> Because the app fetches CSV files at runtime, edit and push to GitHub Pages directly—or run <code>python -m http.server</code> in the repo folder when testing locally.</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-bottom: 1.25rem;">
+        <h2>Core Naming Principles</h2>
+        <ul style="font-size: 0.9rem; color: var(--ink-muted); padding-left: 1.2rem; margin: 0.5rem 0 0;">
+          <li><strong>Follow local surname customs:</strong> Lamarakhi (Burmese-inspired) and Druk Yul (Bhutanese-inspired) do not use hereditary surnames—they combine meaningful elements with age/status honorifics.</li>
+          <li><strong>Layer prestige &amp; vernacular names:</strong> Haludi, Sauvi, Parbati, and Sughdian use caste/lineage/origin names, while outsiders shorten unpronounceable Lamarakhi names to single syllables (like <em>'U'</em> or <em>'è'</em>).</li>
+          <li><strong>Keep Appendix H strict for Trade Tongue:</strong> Never mix short and elongated vowels, never cluster consonants, and never end a word on a consonant.</li>
+        </ul>
+      </div>
+      <div id="docsGrid" class="docs-grid"></div>
+    </section>
+
+    <footer class="site-footer">
+      <span>CSV-backed weighted rollers &bull; Zero-dependency static build for GitHub Pages</span>
+      <span>Built for <em>Yoon-Suin</em> tabletop play</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

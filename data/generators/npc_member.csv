@@ -1,0 +1,11 @@
+text,pkg_type,weight
+Human fighter,fighter,4
+Human magician,magician,2
+Human holy man,holyman,2
+Human adventurer,adventurer,2
+Crabman,none,3
+Slug-man magician,magician,2
+Slug-man holy man,holyman,2
+Dwarf adventurer,adventurer,1
+Dwarf warrior,fighter,1
+Dwarf holy man,holyman,1

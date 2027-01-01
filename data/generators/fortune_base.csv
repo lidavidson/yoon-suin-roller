@@ -1,0 +1,21 @@
+text,living,weight
+Figure,yes,1
+Hound,yes,1
+Cat,yes,1
+Old man,yes,1
+Old woman,yes,1
+Child,yes,1
+Bird,yes,1
+Ship,no,1
+Tower,no,1
+Bridge,no,1
+Spider,yes,1
+Snake,yes,1
+Mountain,no,1
+Hand,no,1
+Eye,no,1
+Key,no,1
+Scorpion,yes,1
+Tree,no,1
+Unknown NPC,yes,1
+Known NPC,yes,1
