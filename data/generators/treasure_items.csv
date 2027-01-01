@@ -1,0 +1,101 @@
+text,kind,weight
+Alchemical device,object,1
+Amulet,object,1
+Armor,object,1
+Arrows,object,1
+Astrolabe,object,1
+Belt,textile,1
+Blackmail,object,1
+Blueprints,object,1
+Book (p. 40),object,1
+Bow,object,1
+Bowl,object,1
+Bracelet,object,1
+Business record,object,1
+Calligraphy,object,1
+Candelabra,object,1
+Carpet,textile,1
+Celestial map,object,1
+Chalice,object,1
+Chandelier,object,1
+Clock,object,1
+Clothing (p. 40),textile,1
+Codpiece,object,1
+Comb,object,1
+Compass,object,1
+Contract,object,1
+Couch,object,1
+Crown,object,1
+Crystal,object,1
+Dagger,object,1
+Deed,object,1
+Doll,object,1
+Dress,textile,1
+Earrings,object,1
+Embroidery,textile,1
+Fine china,object,1
+Fine liquor,object,1
+Furs,textile,1
+Gaming set,object,1
+Gemstone,object,1
+Helmet,object,1
+Ingredient (p. 37),object,1
+Instrument,object,1
+Ivory carving,object,1
+Lamp,object,1
+Letter,object,1
+Material (p. 42),material_ref,1
+Medal,object,1
+Mirror,object,1
+Monster skin (p. 61),object,1
+Mosaic,object,1
+Mural,object,1
+Music box,object,1
+Necklace,object,1
+Organ (p. 64),object,1
+Orrery,object,1
+Painting,object,1
+Pen,object,1
+Perfume,object,1
+Pipe,object,1
+Planar map,object,1
+Porcelain figure,object,1
+Potion (p. 35),object,1
+Prayer book,object,1
+Printing block,object,1
+Rare coin,object,1
+Relic,object,1
+Reward (p. 51),object,1
+Ring,object,1
+Royal robes,textile,1
+Scabbard,object,1
+Scientific device,object,1
+Scrimshaw,object,1
+Sextant,object,1
+Sheet music,object,1
+Shield,object,1
+Shoes,textile,1
+Signet ring,object,1
+Silk,textile,1
+Silverware,object,1
+Snuffbox,object,1
+Spear,object,1
+Spell (pp. 22-25),object,1
+Spices,object,1
+Spyglass,object,1
+Stained glass,object,1
+State secrets,object,1
+Stone statue,object,1
+Sword,object,1
+Table,object,1
+Tapestry,textile,1
+Taxidermy,object,1
+Tea set,object,1
+Telescope,object,1
+Throne,object,1
+Treasure map,object,1
+Trophy,object,1
+Trunk,object,1
+Vase,object,1
+Watch,object,1
+Weapon (p. 43),weapon_ref,1

@@ -246,10 +246,20 @@
       desc: "11 wilderness biome tables preserving exact 2d6 weights (1-2-3-4-5-6-5-4-3-2-1). Auto-rolls a second Encounter on Third Party Involvement.",
       files: ENCOUNTER_BIOMES.map(b => b.file.replace("data/generators/", ""))
     },
+    tattoos: {
+      title: "Appendix K — Magical Tattoos",
+      desc: "Generates Lamarakhi magical tattoos. 1-in-6 chance to activate when invoked; CON check during tattooing or debilitated; max 1 per limb, chest, and back.",
+      files: ["magical_tattoos.csv"]
+    },
     treasure: {
-      title: "Appendix S — Treasure (Coin Hoard Flavour)",
-      desc: "Generates coin Shape, Thickness, Motif (auto-rolling a Deity Aspect on Demigod), and Condition.",
-      files: ["treasure_shape.csv", "treasure_thickness.csv", "treasure_motif.csv", "treasure_condition.csv"]
+      title: "Treasure",
+      desc: "Generates treasures, weapons, garments, oddities, or tools from Knave tables (auto-resolving cross-references), plus Appendix S coin hoard flavour.",
+      files: [
+        "treasure_items.csv", "treasure_materials.csv", "treasure_traits.csv",
+        "treasure_decorations.csv", "treasure_fabrics.csv", "treasure_weapons.csv",
+        "treasure_misc.csv", "treasure_tools.csv",
+        "treasure_shape.csv", "treasure_thickness.csv", "treasure_motif.csv", "treasure_condition.csv"
+      ]
     }
   };
 
@@ -1122,8 +1132,33 @@
     return { kind: `Appendix Q • ${biome.label}`, title, bodyHtml, copyText: copyLines.join("\n") };
   }
 
-  // 4.13 TREASURE — COIN HOARD FLAVOUR (Appendix S)
-  async function rollTreasure() {
+  // 4.13 MAGICAL TATTOOS (Appendix K)
+  async function rollTattoo() {
+    const tat = await genPick("magical_tattoos.csv");
+    const effResolved = resolveInlineDice(tat.effect);
+    const title = `${tat.text} Tattoo`;
+    const copyText = `Magical Tattoo: ${tat.text}\n- Effect: ${effResolved}\n- Rules: 1-in-6 chance to trigger when invoked (lasts until task completes; if it fails on first attempt, it won't trigger for that task). CON check during tattooing or debilitated (App. A). Max 1 per limb, chest, and back.`;
+    const bodyHtml = `
+      <div class="kv-grid">
+        <div class="kv-item"><div class="kv-label">Design</div><div class="kv-val"><strong>${escapeHtml(tat.text)}</strong></div></div>
+        <div class="kv-item" style="grid-column: 1 / -1;"><div class="kv-label">Effect (1-in-6 on invocation)</div><div class="kv-val">${escapeHtml(effResolved)}</div></div>
+      </div>
+      <div class="gen-note"><strong>Rules:</strong> 1-in-6 chance to trigger at the start of an action (if it fails on the first attempt, it will not trigger for that task). Tattooing requires a CON check or the recipient is debilitated (App. A). Only 1 magical tattoo functions per limb, plus 1 on chest and 1 on back.</div>
+    `;
+    return { kind: "Appendix K • Magical Tattoo", title, bodyHtml, copyText };
+  }
+
+  // 4.14 TREASURE (Knave 2E Tables + Appendix S Coin Hoard Flavour)
+  async function resolveDecoration() {
+    const dec = await genPick("treasure_decorations.csv");
+    if (dec.text === "Item trait (p. 43)") {
+      const extra = await genPick("treasure_traits.csv");
+      return `${extra.text} (rolled from Item Traits)`;
+    }
+    return dec.text;
+  }
+
+  async function rollCoinHoard() {
     const shape = await genPick("treasure_shape.csv");
     const thick = await genPick("treasure_thickness.csv");
     const motif = await genPick("treasure_motif.csv");
@@ -1146,7 +1181,133 @@
         <div class="kv-item"><div class="kv-label">Condition</div><div class="kv-val">${escapeHtml(condResolved)}</div></div>
       </div>
     `;
-    return { kind: "Appendix S • Coin Hoard Flavour", title, bodyHtml, copyText };
+    return { kind: "Appendix S • Coin Hoard", title, bodyHtml, copyText };
+  }
+
+  async function rollTreasure() {
+    const mode = state.genOptions.treasureMode || "treasure";
+
+    if (mode === "coins") {
+      return rollCoinHoard();
+    }
+
+    if (mode === "weapon") {
+      const wpn = await genPick("treasure_weapons.csv");
+      const mat = await genPick("treasure_materials.csv");
+      const trait = await genPick("treasure_traits.csv");
+      const dec = await resolveDecoration();
+      const title = `${trait.text} ${mat.text} ${wpn.text}`;
+      const copyText = `Treasure (Weapon): ${title}\n- Weapon: ${wpn.text}\n- Material: ${mat.text}\n- Item Trait: ${trait.text}\n- Decoration: ${dec}`;
+      const bodyHtml = `
+        <div class="kv-grid">
+          <div class="kv-item"><div class="kv-label">Weapon</div><div class="kv-val"><strong>${escapeHtml(wpn.text)}</strong></div></div>
+          <div class="kv-item"><div class="kv-label">Material</div><div class="kv-val">${escapeHtml(mat.text)}</div></div>
+          <div class="kv-item"><div class="kv-label">Item Trait</div><div class="kv-val"><strong>${escapeHtml(trait.text)}</strong></div></div>
+          <div class="kv-item"><div class="kv-label">Decoration</div><div class="kv-val">${escapeHtml(dec)}</div></div>
+        </div>
+      `;
+      return { kind: "Treasure • Weapon", title, bodyHtml, copyText };
+    }
+
+    if (mode === "garment") {
+      const fab = await genPick("treasure_fabrics.csv");
+      const dec = await resolveDecoration();
+      const trait = await genPick("treasure_traits.csv");
+      const title = `${trait.text} ${fab.text} (${dec})`;
+      const copyText = `Treasure (Garment / Textile): ${title}\n- Fabric: ${fab.text}\n- Decoration: ${dec}\n- Item Trait: ${trait.text}`;
+      const bodyHtml = `
+        <div class="kv-grid">
+          <div class="kv-item"><div class="kv-label">Fabric</div><div class="kv-val"><strong>${escapeHtml(fab.text)}</strong></div></div>
+          <div class="kv-item"><div class="kv-label">Decoration</div><div class="kv-val">${escapeHtml(dec)}</div></div>
+          <div class="kv-item"><div class="kv-label">Item Trait</div><div class="kv-val"><strong>${escapeHtml(trait.text)}</strong></div></div>
+        </div>
+      `;
+      return { kind: "Treasure • Garment / Textile", title, bodyHtml, copyText };
+    }
+
+    if (mode === "misc") {
+      const m = await genPick("treasure_misc.csv");
+      let itemText = m.text;
+      let matLabel = "Material";
+      let matVal = (await genPick("treasure_materials.csv")).text;
+
+      if (m.text === "Tool (p. 39)") {
+        itemText = `${(await genPick("treasure_tools.csv")).text} (Tool)`;
+      } else if (m.text === "Weapon (p. 43)") {
+        itemText = `${(await genPick("treasure_weapons.csv")).text} (Weapon)`;
+      } else if (m.text === "Fabric (p. 41)") {
+        matLabel = "Fabric";
+        matVal = (await genPick("treasure_fabrics.csv")).text;
+        itemText = `${matVal} Bolt / Cloth`;
+      } else if (m.text === "Material (p. 42)") {
+        itemText = `Raw ${matVal}`;
+      } else if (m.text === "Treasure (p. 42)") {
+        itemText = `${(await genPick("treasure_items.csv")).text} (Treasure)`;
+      }
+
+      const trait = await genPick("treasure_traits.csv");
+      const title = `${trait.text} ${itemText}`;
+      const copyText = `Oddity / Misc. Item: ${title}\n- Item: ${itemText}\n- ${matLabel}: ${matVal}\n- Item Trait: ${trait.text}`;
+      const bodyHtml = `
+        <div class="kv-grid">
+          <div class="kv-item"><div class="kv-label">Item</div><div class="kv-val"><strong>${escapeHtml(itemText)}</strong></div></div>
+          <div class="kv-item"><div class="kv-label">${escapeHtml(matLabel)}</div><div class="kv-val">${escapeHtml(matVal)}</div></div>
+          <div class="kv-item"><div class="kv-label">Item Trait</div><div class="kv-val"><strong>${escapeHtml(trait.text)}</strong></div></div>
+        </div>
+      `;
+      return { kind: "Treasure • Oddity / Misc.", title, bodyHtml, copyText };
+    }
+
+    if (mode === "tool") {
+      const tool = await genPick("treasure_tools.csv");
+      const trait = await genPick("treasure_traits.csv");
+      const title = `${trait.text} ${tool.text}`;
+      const copyText = `Tool / Gear: ${title}\n- Tool: ${tool.text}\n- Item Trait: ${trait.text}`;
+      const bodyHtml = `
+        <div class="kv-grid">
+          <div class="kv-item"><div class="kv-label">Tool</div><div class="kv-val"><strong>${escapeHtml(tool.text)}</strong></div></div>
+          <div class="kv-item"><div class="kv-label">Item Trait</div><div class="kv-val"><strong>${escapeHtml(trait.text)}</strong></div></div>
+        </div>
+      `;
+      return { kind: "Treasure • Tool / Gear", title, bodyHtml, copyText };
+    }
+
+    // Default: "treasure" — Item + Material (or Fabric for textiles) + Item Trait + Decoration
+    const item = await genPick("treasure_items.csv");
+    const trait = await genPick("treasure_traits.csv");
+    const dec = await resolveDecoration();
+
+    let itemName = item.text;
+    let matLabel = "Material";
+    let matVal = "";
+
+    if (item.kind === "textile") {
+      matLabel = "Fabric";
+      matVal = (await genPick("treasure_fabrics.csv")).text;
+    } else if (item.kind === "weapon_ref") {
+      const wpn = await genPick("treasure_weapons.csv");
+      itemName = wpn.text;
+      matVal = (await genPick("treasure_materials.csv")).text;
+    } else if (item.kind === "material_ref") {
+      matVal = (await genPick("treasure_materials.csv")).text;
+      itemName = `Raw / Worked ${matVal}`;
+    } else {
+      matVal = (await genPick("treasure_materials.csv")).text;
+    }
+
+    const title = item.kind === "material_ref"
+      ? `${trait.text} ${itemName}`
+      : `${trait.text} ${matVal} ${itemName}`;
+    const copyText = `Treasure: ${title}\n- Item: ${itemName}\n- ${matLabel}: ${matVal}\n- Item Trait: ${trait.text}\n- Decoration: ${dec}`;
+    const bodyHtml = `
+      <div class="kv-grid">
+        <div class="kv-item"><div class="kv-label">Treasure</div><div class="kv-val"><strong>${escapeHtml(itemName)}</strong></div></div>
+        <div class="kv-item"><div class="kv-label">${escapeHtml(matLabel)}</div><div class="kv-val">${escapeHtml(matVal)}</div></div>
+        <div class="kv-item"><div class="kv-label">Item Trait</div><div class="kv-val"><strong>${escapeHtml(trait.text)}</strong></div></div>
+        <div class="kv-item"><div class="kv-label">Decoration</div><div class="kv-val">${escapeHtml(dec)}</div></div>
+      </div>
+    `;
+    return { kind: "Treasure", title, bodyHtml, copyText };
   }
 
   const GENERATOR_RUNNERS = {
@@ -1154,6 +1315,7 @@
     poison: rollPoison,
     opium: rollOpium,
     tea: rollTea,
+    tattoos: rollTattoo,
     trade: rollTrade,
     fortune: rollFortune,
     ruin: rollRuin,
@@ -1263,6 +1425,20 @@
           </select>
         </div>
       `;
+    } else if (gid === "treasure") {
+      html = `
+        <div class="field">
+          <label for="optTreasureMode">Treasure Type</label>
+          <select id="optTreasureMode">
+            <option value="treasure" selected>Valuable Treasure (Item + Material/Fabric + Trait + Decoration)</option>
+            <option value="weapon">Weapon (Weapon + Material + Trait + Decoration)</option>
+            <option value="garment">Garment / Textile (Fabric + Decoration + Trait)</option>
+            <option value="misc">Oddity / Misc. Item (Misc. + Material + Trait)</option>
+            <option value="tool">Tool / Gear (Tool + Trait)</option>
+            <option value="coins">Coin Hoard Flavour (App. S)</option>
+          </select>
+        </div>
+      `;
     }
 
     wrap.innerHTML = html;
@@ -1285,6 +1461,7 @@
     bind("optTradeDep", "tradeDeparture");
     bind("optTradeUnits", "tradeUnits");
     bind("optOpiumEff", "opiumEffects");
+    bind("optTreasureMode", "treasureMode");
 
     // Meta box
     const meta = GENERATOR_META[gid];
@@ -1523,11 +1700,22 @@
         pri: "encounter",
         sec: b.hasLoc ? "location" : "complication"
       }))},
-      { id: "gen:treasure", label: "Appendix S — Coin Hoard Flavour", files: [
-        { label: "Shape", file: "data/generators/treasure_shape.csv" },
-        { label: "Thickness", file: "data/generators/treasure_thickness.csv" },
-        { label: "Motif", file: "data/generators/treasure_motif.csv" },
-        { label: "Condition", file: "data/generators/treasure_condition.csv" }
+      { id: "gen:tattoos", label: "Appendix K — Magical Tattoos", files: [
+        { label: "Magical Tattoos", file: "data/generators/magical_tattoos.csv", sec: "effect" }
+      ]},
+      { id: "gen:treasure", label: "Treasure (Knave + App. S Coins)", files: [
+        { label: "Treasures", file: "data/generators/treasure_items.csv" },
+        { label: "Materials", file: "data/generators/treasure_materials.csv" },
+        { label: "Item Traits", file: "data/generators/treasure_traits.csv" },
+        { label: "Decorations", file: "data/generators/treasure_decorations.csv" },
+        { label: "Fabrics", file: "data/generators/treasure_fabrics.csv" },
+        { label: "Weapons", file: "data/generators/treasure_weapons.csv" },
+        { label: "Miscellaneous Items", file: "data/generators/treasure_misc.csv" },
+        { label: "Tools", file: "data/generators/treasure_tools.csv" },
+        { label: "Coin Shape (App. S)", file: "data/generators/treasure_shape.csv" },
+        { label: "Coin Thickness (App. S)", file: "data/generators/treasure_thickness.csv" },
+        { label: "Coin Motif (App. S)", file: "data/generators/treasure_motif.csv" },
+        { label: "Coin Condition (App. S)", file: "data/generators/treasure_condition.csv" }
       ]}
     ];
 
