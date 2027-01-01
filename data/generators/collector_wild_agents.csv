@@ -1,5 +1,5 @@
 text,weight,special
-NPC party (generate using Appendix P),5,roll_npc_party
+NPC party,5,roll_npc_party
 Human,1,
 Slug-man,1,
 Dwarf,1,

@@ -203,13 +203,13 @@
     },
     tea: {
       title: "Appendix C — Specialist Tea",
-      desc: "Generates Colour, Preparation Method, Side-Effect (cross-rolling Hallucinogen when triggered), Rarity, and price per 10-cup bag (base 1gp).",
-      files: ["tea_colour.csv", "tea_preparation.csv", "tea_effect.csv", "tea_rarity.csv"]
+      desc: "Generates Tea Name, Colour, Preparation Method, Side-Effect (cross-rolling Hallucinogen when triggered), Rarity, and price per 10-cup bag (base 1gp).",
+      files: ["tea_name_description.csv", "tea_name_type.csv", "tea_colour.csv", "tea_preparation.csv", "tea_effect.csv", "tea_rarity.csv"]
     },
     trade: {
       title: "Appendix D — Trade & Random Cargo",
-      desc: "Generates a regional cargo manifest (1 unit = 1000cn / 100lbs; slaves counted individually) with Source (×1), In-Demand (×2), and Needed (×3) valuations.",
-      files: ["trade_departure.csv", "trade_agricultural.csv", "trade_mineral.csv", "trade_no_origin.csv"]
+      desc: "Generates a regional cargo manifest, destination where it is needed, and Source (×1), In-Demand (×2), and Needed (×3) valuations.",
+      files: ["trade_departure.csv", "trade_needed.csv", "trade_agricultural.csv", "trade_mineral.csv", "trade_no_origin.csv"]
     },
     fortune: {
       title: "Appendix F — Fortune Telling",
@@ -669,6 +669,9 @@
 
   // 4.4 SPECIALIST TEA (Appendix C)
   async function rollTea() {
+    const nameDesc = await genPick("tea_name_description.csv");
+    const nameType = await genPick("tea_name_type.csv");
+    const teaName = `${nameDesc.text} ${nameType.text}`;
     const colour = await genPick("tea_colour.csv");
     const prep = await genPick("tea_preparation.csv");
     const eff = await genPick("tea_effect.csv");
@@ -681,10 +684,12 @@
 
     const priceGp = 1 * (parseFloat(eff.price_mult) || 1) * (parseFloat(rarity.price_mult) || 1);
     const priceStr = formatGp(priceGp);
-    const title = `${colour.text} ${eff.text} Tea (${rarity.text}) — ${priceStr} / bag`;
+    const title = `"${teaName}" — ${colour.text} ${eff.text} Tea (${rarity.text})`;
 
     const copyLines = [
-      `Specialist Tea: ${title}`,
+      `Specialist Tea: ${title} — ${priceStr} / bag`,
+      `- Name: ${teaName}`,
+      `- Colour: ${colour.text}`,
       `- Preparation: ${prep.text}`,
       `- Side-Effect: ${eff.text} — ${eff.notes}`,
       hallDetail ? `- Hallucinogen Roll: ${hallDetail.text}${hallDetail.subText ? ` → ${hallDetail.subText}` : ""}` : null,
@@ -694,6 +699,7 @@
     const bodyHtml = `
       <span class="price-pill">Bag of 10 Cups: ${escapeHtml(priceStr)} (1gp × ${eff.price_mult} × ${rarity.price_mult})</span>
       <div class="kv-grid">
+        <div class="kv-item"><div class="kv-label">Tea Name</div><div class="kv-val"><strong>${escapeHtml(teaName)}</strong></div></div>
         <div class="kv-item"><div class="kv-label">Colour</div><div class="kv-val"><strong>${escapeHtml(colour.text)}</strong></div></div>
         <div class="kv-item"><div class="kv-label">Rarity</div><div class="kv-val">${escapeHtml(rarity.text)}</div></div>
         <div class="kv-item"><div class="kv-label">Side-Effect</div><div class="kv-val"><strong>${escapeHtml(eff.text)}</strong></div></div>
@@ -770,6 +776,11 @@
       remaining -= chunk;
     }
 
+    const neededRows = await loadCSV("data/generators/trade_needed.csv");
+    const eligibleNeeded = neededRows.filter(r => r.text !== depName);
+    const neededPick = pickWeighted(eligibleNeeded.length ? eligibleNeeded : neededRows, "text");
+    const neededIn = neededPick ? neededPick.row.text : "Yellow City";
+
     const grandSource = lots.reduce((s, l) => s + l.sourceTotal, 0);
     const title = `${depName} Cargo (${totalUnits} units)`;
 
@@ -785,32 +796,39 @@
 
     const copyLines = [
       `Trade Cargo: ${title}`,
+      `- Needed In (×3 value): ${neededIn}`,
       ...lots.map(l => `- ${l.units}× ${l.name} (${l.unitDisplay}/unit) — Source: ${formatGp(l.sourceTotal)} | Demand: ${formatGp(l.sourceTotal * 2)} | Needed: ${formatGp(l.sourceTotal * 3)}`),
       `Total Value — Source: ${formatGp(grandSource)} | In Demand (×2): ${formatGp(grandSource * 2)} | Needed (×3): ${formatGp(grandSource * 3)}`
     ];
 
     const bodyHtml = `
-      <table class="cargo-table">
-        <thead>
-          <tr>
-            <th>Cargo Lot</th>
-            <th class="num">Units</th>
-            <th class="num">Source (×1)</th>
-            <th class="num">Demand (×2)</th>
-            <th class="num">Needed (×3)</th>
-          </tr>
-        </thead>
-        <tbody>${rowsHtml}</tbody>
-        <tfoot>
-          <tr>
-            <td>Total</td>
-            <td class="num">${totalUnits}</td>
-            <td class="num">${formatGp(grandSource)}</td>
-            <td class="num">${formatGp(grandSource * 2)}</td>
-            <td class="num">${formatGp(grandSource * 3)}</td>
-          </tr>
-        </tfoot>
-      </table>
+      <div class="kv-grid" style="margin-bottom: 0.65rem;">
+        <div class="kv-item"><div class="kv-label">Point of Departure</div><div class="kv-val"><strong>${escapeHtml(depName)}</strong></div></div>
+        <div class="kv-item"><div class="kv-label">Needed In (×3 Value)</div><div class="kv-val"><strong>${escapeHtml(neededIn)}</strong></div></div>
+      </div>
+      <div class="cargo-table-wrap">
+        <table class="cargo-table">
+          <thead>
+            <tr>
+              <th>Cargo Lot</th>
+              <th class="num">Units</th>
+              <th class="num">Source (×1)</th>
+              <th class="num">Demand (×2)</th>
+              <th class="num">Needed (×3)</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+          <tfoot>
+            <tr>
+              <td>Total</td>
+              <td class="num">${totalUnits}</td>
+              <td class="num">${formatGp(grandSource)}</td>
+              <td class="num">${formatGp(grandSource * 2)}</td>
+              <td class="num">${formatGp(grandSource * 3)}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
       <div class="gen-note">1 unit = 1,000cn (100 lbs); slaves are counted individually. Ore/refined metals use ore base price in totals.</div>
     `;
     return { kind: "Appendix D • Trade Cargo", title, bodyHtml, copyText: copyLines.join("\n") };
@@ -1641,6 +1659,8 @@
         { label: "Nootropic", file: "data/generators/opium_nootropic.csv", sec: "cost_sp" }
       ]},
       { id: "gen:tea", label: "Appendix C — Specialist Tea", files: [
+        { label: "Tea Name — Description", file: "data/generators/tea_name_description.csv" },
+        { label: "Tea Name — Type", file: "data/generators/tea_name_type.csv" },
         { label: "Colour", file: "data/generators/tea_colour.csv" },
         { label: "Preparation Method", file: "data/generators/tea_preparation.csv" },
         { label: "Side-Effect", file: "data/generators/tea_effect.csv", sec: "price_mult" },
@@ -1648,6 +1668,7 @@
       ]},
       { id: "gen:trade", label: "Appendix D — Trade", files: [
         { label: "Departure Points", file: "data/generators/trade_departure.csv", sec: "cargo_types" },
+        { label: "Needed In (Destination)", file: "data/generators/trade_needed.csv" },
         { label: "Agricultural Products", file: "data/generators/trade_agricultural.csv", sec: "price_display" },
         { label: "Mineral Products", file: "data/generators/trade_mineral.csv", sec: "price_display" },
         { label: "No-Origin Cargo", file: "data/generators/trade_no_origin.csv" }

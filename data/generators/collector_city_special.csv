@@ -5,4 +5,4 @@ Over-generous (pays 10% above stated value),1,
 "Cheats (gives fake coins as payment, etc.)",1,
 Domineering (will try to make the PCs agents through persuasion or magical domination),1,
 Thief (will have agents try to steal back monies paid),1,
-Greedy (will have agents try to find the item's source and visit it for more treasure — generate as an NPC party),1,roll_npc_party
+Greedy (will have agents try to find the item's source and visit it for more treasure),1,roll_npc_party

@@ -824,3 +824,31 @@ table.d20 tr.highlight {
   font-size: 0.78rem;
   font-weight: 600;
 }
+
+
+/* --- Overflow & Wrapping Fixes --- */
+.roller-layout > *,
+.kv-item,
+.result-top > div,
+.d20-table-card header > div {
+  min-width: 0;
+}
+
+.meta-box,
+.card,
+.result-card,
+.nested-box,
+.gen-note {
+  overflow-wrap: break-word;
+}
+
+.file-tag {
+  display: inline;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.cargo-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
