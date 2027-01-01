@@ -852,3 +852,12 @@ table.d20 tr.highlight {
   width: 100%;
   overflow-x: auto;
 }
+.site-footer a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-footer a:hover {
+  color: var(--accent-hover);
+}
